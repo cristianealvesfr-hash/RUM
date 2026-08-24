@@ -44,6 +44,53 @@ export default function App() {
   const [legalModalTab, setLegalModalTab] = useState('privacy');
   const [isCookieSettingsOpen, setIsCookieSettingsOpen] = useState(false);
 
+  // Sistema Anti-Cópia & Proteção de Conteúdo FAM RUN
+  React.useEffect(() => {
+    const handleContextMenu = (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      e.preventDefault();
+      setToastMessage('🔒 Conteúdo e marcas da FAM RUN protegidos contra cópia.');
+    };
+
+    const handleCopyCut = (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      e.preventDefault();
+      setToastMessage('🔒 A cópia de textos e imagens deste site foi desabilitada.');
+    };
+
+    const handleKeyDown = (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      // Prevenir Ctrl+C, Cmd+C, Ctrl+U (ver código fonte), Ctrl+S (salvar página), F12 (inspecionar)
+      if (
+        ((e.ctrlKey || e.metaKey) && ['c', 'C', 'u', 'U', 's', 'S'].includes(e.key)) ||
+        e.key === 'F12'
+      ) {
+        e.preventDefault();
+        setToastMessage('🔒 Atalho bloqueado pela proteção de propriedade intelectual.');
+      }
+    };
+
+    const handleDragStart = (e) => {
+      if (e.target.tagName === 'IMG') {
+        e.preventDefault();
+      }
+    };
+
+    document.addEventListener('contextmenu', handleContextMenu);
+    document.addEventListener('copy', handleCopyCut);
+    document.addEventListener('cut', handleCopyCut);
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('dragstart', handleDragStart);
+
+    return () => {
+      document.removeEventListener('contextmenu', handleContextMenu);
+      document.removeEventListener('copy', handleCopyCut);
+      document.removeEventListener('cut', handleCopyCut);
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('dragstart', handleDragStart);
+    };
+  }, []);
+
   // Handlers
   const handleSelectChallenge = (challenge) => {
     setSelectedChallenge(challenge);
