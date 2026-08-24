@@ -17,6 +17,7 @@ import { ToastNotification } from './components/ToastNotification';
 import { CookieBanner } from './components/CookieBanner';
 import { CookieSettingsModal } from './components/CookieSettingsModal';
 import { LegalModal } from './components/LegalModal';
+import { FloatingWhatsappButton } from './components/FloatingWhatsappButton';
 
 export default function App() {
   // State for active challenge progress & gamification
@@ -276,6 +277,9 @@ export default function App() {
           onClose={() => setToastMessage(null)}
         />
       )}
+
+      {/* Floating Animated WhatsApp Button for High Retention & Conversions */}
+      <FloatingWhatsappButton />
 
     </div>
   );
